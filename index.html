@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Control Panel</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div id="login-screen" class="login-screen hidden">
+  <div class="login-card">
+    <div class="login-mark">◈</div>
+    <h1>Control Panel</h1>
+    <p class="muted">Enter the dashboard password to continue.</p>
+    <form id="login-form">
+      <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" autofocus />
+      <button type="submit">Unlock</button>
+    </form>
+    <p id="login-error" class="error hidden"></p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="bot-id">
+      <img id="bot-avatar" class="bot-avatar" alt="" />
+      <div>
+        <div class="bot-tag" id="bot-tag">connecting…</div>
+        <div class="bot-sub"><span id="bot-guild-count">0</span> servers · prefix <code id="bot-prefix">?</code></div>
+      </div>
+      <span class="dot" id="bot-status-dot"></span>
+    </div>
+
+    <input id="guild-search" class="guild-search" placeholder="Filter servers…" />
+
+    <div id="guild-list" class="guild-list"></div>
+
+    <button id="logout-btn" class="ghost-btn">Log out</button>
+  </aside>
+
+  <main class="main">
+    <div id="empty-state" class="empty-state">
+      <div class="empty-mark">◈</div>
+      <h2>Select a server</h2>
+      <p class="muted">Pick a server on the left to configure the bot, or remove it from that server.</p>
+    </div>
+
+    <div id="guild-panel" class="guild-panel hidden">
+      <header class="panel-header">
+        <img id="panel-icon" class="panel-icon" alt="" />
+        <div class="panel-title">
+          <h2 id="panel-name">—</h2>
+          <div class="muted" id="panel-meta">—</div>
+        </div>
+        <button id="leave-btn" class="danger-btn">Leave server</button>
+      </header>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="welcome">Welcome &amp; Leave</button>
+        <button class="tab" data-tab="moderation">Moderation</button>
+        <button class="tab" data-tab="automod">AutoMod</button>
+        <button class="tab" data-tab="logging">Logging</button>
+        <button class="tab" data-tab="giveaways">Giveaways</button>
+        <button class="tab" data-tab="invites">Invites</button>
+        <button class="tab" data-tab="blacklist">Blacklist</button>
+      </nav>
+
+      <div class="tab-content" id="tab-content"></div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="confirm-modal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="confirm-title">Are you sure?</h3>
+    <p id="confirm-body" class="muted"></p>
+    <div class="modal-actions">
+      <button id="confirm-cancel" class="ghost-btn">Cancel</button>
+      <button id="confirm-ok" class="danger-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
