@@ -5,4 +5,4 @@
 // this is the bot's URL, not the dashboard's.
 //
 // Example: window.API_BASE = "https://my-bot.katabump.com";
-window.API_BASE = "http://51.68.34.78:20089";
+window.API_BASE = "https://mechanisms-entered-due-occasionally.trycloudflare.com";
